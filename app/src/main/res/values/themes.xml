@@ -1,0 +1,35 @@
+<resources>
+    <!-- Fixed light theme: layouts use explicit light colors; DayNight followed
+         the system dark mode and produced dark tabs/chips + white-on-white hints. -->
+    <style name="Theme.RemoteDeskHub" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+        <item name="android:statusBarColor">@color/primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <!-- Android 15/16 force edge-to-edge for targetSdk 35 unless opted out;
+             without this, the toolbar and status bar overlap on those devices. -->
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+
+    <!-- Keep toolbar action/overflow icons white on the blue bar. -->
+    <style name="ToolbarWhiteIcons" parent="ThemeOverlay.AppCompat">
+        <item name="colorControlNormal">#FFFFFF</item>
+        <item name="android:textColorSecondary">#FFFFFF</item>
+    </style>
+
+    <style name="ToolbarTitleCompact" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="ToolbarSubtitleCompact" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">11sp</item>
+    </style>
+</resources>

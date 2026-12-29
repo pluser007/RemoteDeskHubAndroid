@@ -1,0 +1,5 @@
+-keep class com.jcraft.jsch.** { *; }
+-dontwarn com.jcraft.jsch.**
+-keep class com.freerdp.freerdpcore.services.LibFreeRDP { *; }
+-keep class com.freerdp.freerdpcore.application.** { *; }
+-keep class com.freerdp.freerdpcore.utils.Mouse { *; }

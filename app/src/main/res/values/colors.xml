@@ -1,0 +1,13 @@
+<resources>
+    <color name="primary">#1565C0</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="accent">#26C6DA</color>
+    <color name="background">#F5F7FA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1C2430</color>
+    <color name="text_secondary">#607080</color>
+    <color name="divider">#E3E8EE</color>
+    <color name="ssh_color">#2E7D32</color>
+    <color name="vnc_color">#ED6C02</color>
+    <color name="rdp_color">#1565C0</color>
+</resources>

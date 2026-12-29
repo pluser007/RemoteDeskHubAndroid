@@ -1,0 +1,38 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+*/build/
+local.properties
+*.apk
+*.aab
+*.idsig
+*.ap_
+*.dex
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+*.swp
+*~
+
+# Signing / local secrets
+*.keystore
+*.jks
+signing.properties
+
+# Logs / captures
+*.log
+captures/
+.externalNativeBuild/
+.cxx/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Note: app/src/main/jniLibs/**/*.so are prebuilt FreeRDP 3 native libraries
+# required for building the app and are intentionally tracked.

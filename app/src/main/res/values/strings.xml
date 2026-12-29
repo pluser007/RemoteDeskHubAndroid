@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">RemoteDeskHub</string>
+    <string name="sessions">会话</string>
+    <string name="history">历史</string>
+    <string name="new_session">新建会话</string>
+    <string name="quick_connect">快速连接</string>
+    <string name="search_hint">搜索名称、主机、标签或备注</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="connect">连接</string>
+    <string name="save_and_connect">保存并连接</string>
+    <string name="delete">删除</string>
+    <string name="edit">编辑</string>
+    <string name="import_data">导入会话</string>
+    <string name="export_data">导出会话</string>
+    <string name="backup_restore">备份 / 恢复</string>
+    <string name="manage_groups">分组管理</string>
+    <string name="about">关于</string>
+    <string name="disconnect">断开连接</string>
+</resources>
