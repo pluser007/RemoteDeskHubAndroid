@@ -208,7 +208,7 @@ class RdpActivity : AppCompatActivity(), RdpClient.Ui {
 
         canvas = RdpCanvasView(this).apply {
             cursorMode = 1
-            pinchZoomEnabled = AppPrefs.pinchZoom(this@RdpActivity)
+            pinchZoomEnabled = AppPrefs.rdpPinchZoom(this@RdpActivity)
             alignTop = !landscape
         }
         keyBar = buildVirtualKeys(vertical = landscape)

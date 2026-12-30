@@ -196,7 +196,7 @@ class VncActivity : AppCompatActivity(), VncClient.Listener {
         content.addView(statusBar, LinearLayout.LayoutParams(-1, (46 * 0.6f * density).toInt()))
 
         canvas = VncCanvasView(this).apply {
-            pinchZoomEnabled = AppPrefs.pinchZoom(this@VncActivity)
+            pinchZoomEnabled = AppPrefs.vncPinchZoom(this@VncActivity)
             alignTop = !landscape
             cursorMode = cfg.vncCursorMode
             inputMode = if (AppPrefs.vncInputMode(this@VncActivity) == 1)

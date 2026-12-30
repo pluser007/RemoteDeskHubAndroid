@@ -5,7 +5,9 @@ import android.content.Context
 /** App-wide settings shared by all protocols (RDP / VNC / SSH). */
 object AppPrefs {
     private const val FILE = "app_settings"
-    private const val KEY_PINCH_ZOOM = "pinch_zoom"
+    private const val KEY_PINCH_ZOOM = "pinch_zoom" // legacy global fallback
+    private const val KEY_RDP_PINCH_ZOOM = "rdp_pinch_zoom"
+    private const val KEY_VNC_PINCH_ZOOM = "vnc_pinch_zoom"
     private const val KEY_LANDSCAPE_RDP = "landscape_rdp"
     private const val KEY_LANDSCAPE_VNC = "landscape_vnc"
     private const val KEY_LOG_ENABLED = "log_enabled"
@@ -28,22 +30,30 @@ object AppPrefs {
             .putBoolean(KEY_LOG_ENABLED, enabled).apply()
     }
 
-    /** Two-finger pinch-to-zoom on remote desktops; off by default because it
-     *  interferes with two-finger scrolling / right-click gestures. */
-    @Volatile
-    private var cachedPinchZoom: Boolean? = null
+    /** Two-finger pinch-to-zoom, configured separately for RDP and VNC.
+     *  On upgraded installs with only the legacy global "pinch_zoom" key, both
+     *  protocols inherit its value until explicitly changed. Default off because
+     *  pinch zoom otherwise competes with two-finger scrolling / right-click. */
+    private val cachedPinchZoom = HashMap<String, Boolean>()
 
-    fun pinchZoom(context: Context): Boolean {
-        return cachedPinchZoom ?: context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
-            .getBoolean(KEY_PINCH_ZOOM, false).also { cachedPinchZoom = it }
+    private fun pinchZoom(context: Context, key: String): Boolean {
+        val prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+        val value = if (prefs.contains(key)) prefs.getBoolean(key, false)
+                    else prefs.getBoolean(KEY_PINCH_ZOOM, false)
+        return cachedPinchZoom[key] ?: value.also { cachedPinchZoom[key] = it }
     }
 
-    fun setPinchZoom(context: Context, enabled: Boolean) {
-        cachedPinchZoom = enabled
+    private fun setPinchZoom(context: Context, key: String, enabled: Boolean) {
+        cachedPinchZoom[key] = enabled
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
-            .putBoolean(KEY_PINCH_ZOOM, enabled).apply()
-        AppLogger.i("AppPrefs", "pinchZoom=$enabled")
+            .putBoolean(key, enabled).apply()
+        AppLogger.i("AppPrefs", "$key=$enabled")
     }
+
+    fun rdpPinchZoom(context: Context): Boolean = pinchZoom(context, KEY_RDP_PINCH_ZOOM)
+    fun setRdpPinchZoom(context: Context, enabled: Boolean) = setPinchZoom(context, KEY_RDP_PINCH_ZOOM, enabled)
+    fun vncPinchZoom(context: Context): Boolean = pinchZoom(context, KEY_VNC_PINCH_ZOOM)
+    fun setVncPinchZoom(context: Context, enabled: Boolean) = setPinchZoom(context, KEY_VNC_PINCH_ZOOM, enabled)
 
     private val cachedLandscape = HashMap<String, Boolean>()
 

@@ -4,6 +4,13 @@ All notable changes to RemoteDeskHub Android are documented in this file.
 
 > **Note**: The Chinese-language documentation is maintained on the [Gitee mirror](https://gitee.com/keyi-wong/RemoteDeskHubAndroid).
 
+## 1.0.5
+
+- **Global options reorganized into four groups**: RDP / VNC / SSH / Debug, reachable from the "Global Options" menu
+- **Independent RDP & VNC pinch-zoom and landscape switches**: `rdp_pinch_zoom` and `vnc_pinch_zoom` are stored separately (older `pinch_zoom` preference is migrated automatically); each protocol also has its own touch/touchpad input mode and landscape setting
+- **SSH font size option** (sp) and **Debug log on/off + export** in the Debug group; removed the duplicate "Share Debug Log" menu entry
+- **Group chip height fix**: chips no longer clip Chinese labels
+
 ## 1.0.4
 
 - **Connection history raised to 50 entries** (was 10); long-pressing a history card offers "Save as Session" (named `host:port`) and "Delete History"; session names may be left blank and default to `host:port`

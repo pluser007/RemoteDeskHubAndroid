@@ -11,8 +11,8 @@ android {
         applicationId = "com.remotedeskhub.android"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.4-android"
+        versionCode = 3
+        versionName = "1.0.5-android"
         resourceConfigurations += listOf("zh-rCN", "en")
         ndk {
             abiFilters += listOf("arm64-v8a")

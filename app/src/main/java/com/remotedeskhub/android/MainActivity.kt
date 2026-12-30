@@ -33,6 +33,7 @@ import android.widget.EditText
 import android.widget.Spinner
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
@@ -310,16 +311,17 @@ class MainActivity : AppCompatActivity() {
         // Put "默认分组" last; user-defined groups come first, right after "全部".
         val groups = listOf("全部") + store.groups().filter { it != "默认分组" } + listOf("默认分组")
         if (!groups.contains(activeGroup)) activeGroup = "全部"
-        val chipMin = (22f * resources.displayMetrics.density).toInt()
+        val density = resources.displayMetrics.density
+        val chipMin = (30f * density).toInt()
+        val chipPadV = (3f * density).toInt()
         for (g in groups) {
             val chip = Chip(this).apply {
                 text = g
                 textSize = 12.5f
                 chipMinHeight = chipMin.toFloat()
                 minimumHeight = chipMin
-                // Material Chip's default style adds vertical padding; zero it so the
-                // chip row does not inflate the header height.
-                setPadding(paddingLeft, 0, paddingRight, 0)
+                // Keep small vertical padding so 12.5sp CJK glyphs are not clipped.
+                setPadding(paddingLeft, chipPadV, paddingRight, chipPadV)
                 isCheckable = true
                 isChecked = g == activeGroup
                 setTextColor(resources.getColor(if (g == activeGroup) android.R.color.white else R.color.text_primary, theme))
@@ -394,7 +396,6 @@ class MainActivity : AppCompatActivity() {
                     .setNegativeButton("取消", null).show()
             }
             R.id.menu_settings -> showSettings()
-            R.id.menu_share_log -> shareLog()
             R.id.menu_about -> showAbout()
             else -> return super.onOptionsItemSelected(item)
         }
@@ -503,26 +504,36 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showSettings() {
-        val pad = (18 * resources.displayMetrics.density).toInt()
+        val d = resources.displayMetrics.density
+        val pad = (16 * d).toInt()
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(pad, pad / 2, pad, pad / 2)
+            setPadding(pad, (6 * d).toInt(), pad, (6 * d).toInt())
+        }
+        fun addSection(title: String) {
+            box.addView(TextView(this).apply {
+                text = title
+                textSize = 14f
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
+                setTextColor(resources.getColor(R.color.primary, theme))
+                setPadding(0, (14 * d).toInt(), 0, (2 * d).toInt())
+            })
         }
         fun addSwitch(title: String, desc: String, checked: Boolean, onChange: (Boolean) -> Unit) {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding(0, (10 * resources.displayMetrics.density).toInt(), 0, (10 * resources.displayMetrics.density).toInt())
+                setPadding(0, (8 * d).toInt(), 0, (8 * d).toInt())
             }
             val label = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             label.addView(TextView(this).apply {
                 text = title
-                textSize = 16f
+                textSize = 15f
                 setTextColor(resources.getColor(R.color.text_primary, theme))
             })
             label.addView(TextView(this).apply {
                 text = desc
-                textSize = 12f
+                textSize = 11.5f
                 setTextColor(resources.getColor(R.color.text_secondary, theme))
             })
             row.addView(label, LinearLayout.LayoutParams(0, -2, 1f))
@@ -535,17 +546,17 @@ class MainActivity : AppCompatActivity() {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding(0, (10 * resources.displayMetrics.density).toInt(), 0, (10 * resources.displayMetrics.density).toInt())
+                setPadding(0, (8 * d).toInt(), 0, (8 * d).toInt())
             }
             val label = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             label.addView(TextView(this).apply {
                 text = title
-                textSize = 16f
+                textSize = 15f
                 setTextColor(resources.getColor(R.color.text_primary, theme))
             })
             label.addView(TextView(this).apply {
                 text = desc
-                textSize = 12f
+                textSize = 11.5f
                 setTextColor(resources.getColor(R.color.text_secondary, theme))
             })
             row.addView(label, LinearLayout.LayoutParams(0, -2, 1f))
@@ -566,33 +577,85 @@ class MainActivity : AppCompatActivity() {
             row.addView(sp)
             box.addView(row)
         }
-        val touchModes = listOf("触摸模式", "触摸板模式")
-        val touchDesc = "触摸模式：手指即指针；触摸板模式：单指相对移动光标、轻点左键、双击第二下按住拖拽"
-        addSpinner("RDP 触控操作方式", touchDesc, touchModes, AppPrefs.rdpInputMode(this)) {
+        fun addAction(title: String, desc: String, button: String, onClick: () -> Unit) {
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(0, (8 * d).toInt(), 0, (8 * d).toInt())
+                setOnClickListener { onClick() }
+            }
+            val label = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            label.addView(TextView(this).apply {
+                text = title
+                textSize = 15f
+                setTextColor(resources.getColor(R.color.text_primary, theme))
+            })
+            label.addView(TextView(this).apply {
+                text = desc
+                textSize = 11.5f
+                setTextColor(resources.getColor(R.color.text_secondary, theme))
+            })
+            row.addView(label, LinearLayout.LayoutParams(0, -2, 1f))
+            row.addView(TextView(this).apply {
+                text = button
+                textSize = 13f
+                gravity = Gravity.CENTER
+                setPadding((12 * d).toInt(), (5 * d).toInt(), (12 * d).toInt(), (5 * d).toInt())
+                setTextColor(resources.getColor(R.color.primary, theme))
+                setBackgroundResource(android.R.drawable.btn_default_small)
+                setOnClickListener { onClick() }
+            })
+            box.addView(row)
+        }
+
+        val touchModes = listOf("触摸模式", "模拟鼠标")
+        val touchDesc = "触摸模式：手指即指针；模拟鼠标：单指相对移动光标、轻点左键、双击第二下按住拖拽"
+        val zoomDesc = "开启后双指捏合缩放画面，画面以鼠标为中心；关闭后双指仅用于滚动/右键"
+        val landscapeDesc = "进入连接时锁定横屏；信息栏置顶、快捷键竖排于右侧"
+
+        addSection("RDP 选项")
+        addSpinner("触控操作方式", touchDesc, touchModes, AppPrefs.rdpInputMode(this)) {
             AppPrefs.setRdpInputMode(this, it)
         }
-        addSpinner("VNC 触控操作方式", touchDesc, touchModes, AppPrefs.vncInputMode(this)) {
+        addSwitch("双指捏合缩放", zoomDesc, AppPrefs.rdpPinchZoom(this)) {
+            AppPrefs.setRdpPinchZoom(this, it)
+        }
+        addSwitch("横屏模式", landscapeDesc, AppPrefs.landscapeRdp(this)) {
+            AppPrefs.setLandscapeRdp(this, it)
+        }
+
+        addSection("VNC 选项")
+        addSpinner("触控操作方式", touchDesc, touchModes, AppPrefs.vncInputMode(this)) {
             AppPrefs.setVncInputMode(this, it)
         }
-        addSwitch("双指捏合缩放", "关闭后双指仅用于滚动/右键，避免误触缩放（RDP 与 VNC 通用）",
-            AppPrefs.pinchZoom(this)) { AppPrefs.setPinchZoom(this, it) }
-        addSwitch("RDP 横屏模式", "进入 RDP 连接时锁定横屏；信息栏置顶、快捷键竖排于右侧",
-            AppPrefs.landscapeRdp(this)) { AppPrefs.setLandscapeRdp(this, it) }
-        addSwitch("VNC 横屏模式", "进入 VNC 连接时锁定横屏；信息栏置顶、快捷键竖排于右侧",
-            AppPrefs.landscapeVnc(this)) { AppPrefs.setLandscapeVnc(this, it) }
+        addSwitch("双指捏合缩放", zoomDesc, AppPrefs.vncPinchZoom(this)) {
+            AppPrefs.setVncPinchZoom(this, it)
+        }
+        addSwitch("横屏模式", landscapeDesc, AppPrefs.landscapeVnc(this)) {
+            AppPrefs.setLandscapeVnc(this, it)
+        }
+
+        addSection("SSH 选项")
         val sshFontSizes = listOf("10", "11", "12", "13", "14", "16", "18", "20", "22", "24", "26", "28")
-        addSpinner("SSH 字符大小（sp）", "全局默认字号；单条连接选「依照全局」时使用此值",
+        addSpinner("字符大小（sp）", "全局默认字号；单条连接选「依照全局」时使用此值",
             sshFontSizes, sshFontSizes.indexOf(AppPrefs.sshFontSize(this).toString()).coerceAtLeast(0)) { idx ->
             AppPrefs.setSshFontSize(this, sshFontSizes[idx].toInt())
         }
+
+        addSection("调试选项")
         addSwitch("调试日志", "写入 下载/RemoteDeskHub/RemoteDeskHub-debug.log，排查连接问题时开启；关闭后不再生成日志",
             AppPrefs.logEnabled(this)) { on ->
             AppPrefs.setLogEnabled(this, on)
             AppLogger.setEnabled(this, on)
         }
+        addAction("导出调试日志", "分享 下载/RemoteDeskHub/RemoteDeskHub-debug.log 供排查问题", "导出") {
+            shareLog()
+        }
+
+        val scroll = ScrollView(this).apply { addView(box) }
         AlertDialog.Builder(this)
-            .setTitle("全局设置")
-            .setView(box)
+            .setTitle("全局选项")
+            .setView(scroll)
             .setPositiveButton("完成", null)
             .show()
     }
@@ -602,7 +665,7 @@ class MainActivity : AppCompatActivity() {
         val uri = AppLogger.getLogUri()
         if (uri == null) {
             toast(if (AppLogger.isEnabled()) "当前系统不支持直接分享，请到 下载/RemoteDeskHub 目录取日志"
-                  else "调试日志已关闭，请在全局设置中开启")
+                  else "调试日志已关闭，请先在全局选项中开启")
             return
         }
         try {
@@ -620,7 +683,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showAbout() {
         AlertDialog.Builder(this)
-            .setTitle("RemoteDeskHub Android 1.0.4")
+            .setTitle("RemoteDeskHub Android 1.0.5")
             .setMessage(
                 "与桌面版 RemoteDeskHub v1.0.3 数据格式兼容：\n" +
                 "• 会话库、分组、历史、1Remote JSON、整体备份可互通\n" +

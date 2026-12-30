@@ -1,4 +1,4 @@
-# RemoteDeskHub Android (v1.0.4)
+# RemoteDeskHub Android (v1.0.5)
 
 The Android companion to [RemoteDeskHub](https://github.com/pluser007/RemoteDeskHub) — an integrated remote maintenance client for **SSH / VNC / RDP** sessions, targeting Android 7.0+ (`arm64-v8a`).
 
@@ -14,11 +14,11 @@ The Android companion to [RemoteDeskHub](https://github.com/pluser007/RemoteDesk
 - **SSH**: JSch ANSI 256-color terminal with scrollbar & two-finger history scrolling, SFTP file browser
 - **VNC**: embedded pure-Kotlin RFB client (ZRLE/Tight/Zlib/Hextile/RRE/CoRRE/CopyRect/RAW), cursor shapes, optional SSH tunnel, touch & touchpad modes, pinch zoom centered on cursor, auto reconnect
 - **RDP**: fully embedded FreeRDP 3 native libraries (`arm64-v8a`), no external RDP client needed; Touch / Touchpad input modes (Microsoft Remote Desktop style), common resolution presets, adaptive resolution, server cursor rendering, pinch zoom, virtual keys & Unicode/CJK input
-- **UI**: temporary landscape/portrait toggle, fullscreen toolbar with Reset Zoom, global "Pinch to Zoom" toggle, shareable debug log
+- **UI**: temporary landscape/portrait toggle, fullscreen toolbar with Reset Zoom, per-protocol "Pinch to Zoom" and landscape options, grouped global settings (RDP/VNC/SSH/Debug), shareable debug log
 
 ## Installation
 
-Download `RemoteDeskHub-Android-1.0.4.apk` from this repository's **[Releases](https://github.com/pluser007/RemoteDeskHubAndroid/releases)** and install it on an `arm64-v8a` Android 7.0+ device.
+Download `RemoteDeskHub-Android-1.0.5.apk` from this repository's **[Releases](https://github.com/pluser007/RemoteDeskHubAndroid/releases)** and install it on an `arm64-v8a` Android 7.0+ device.
 
 Data formats are compatible with the desktop `sessions.db` schema, 1Remote JSON and RemoteDeskHub full backup JSON, so sessions can be imported/exported between desktop and Android.
 
@@ -48,7 +48,7 @@ GPL-3.0 — see [LICENSE](LICENSE). The bundled FreeRDP 3 / OpenSSL / cJSON / ur
 
 RemoteDeskHub 的 Android 端，用于在同一应用内管理 **SSH / VNC / RDP** 会话，支持会话分组、历史记录（最多 50 条）、1Remote 配置导入导出、AndroidKeyStore 加密保存凭据；SSH 终端与 SFTP、纯 Kotlin 实现的 VNC（可走 SSH 隧道）、以及内嵌 FreeRDP 3 原生库的 RDP（无需外部客户端），适配 `arm64-v8a` / Android 7.0+。
 
-从本仓库 **Releases** 下载 `RemoteDeskHub-Android-1.0.4.apk` 安装即可；会话数据格式与桌面版 `sessions.db`、1Remote JSON、完整备份格式兼容，可在桌面端与 Android 端之间导入导出。
+从本仓库 **Releases** 下载 `RemoteDeskHub-Android-1.0.5.apk` 安装即可；会话数据格式与桌面版 `sessions.db`、1Remote JSON、完整备份格式兼容，可在桌面端与 Android 端之间导入导出。
 
 缘起：龙芯笔记本自带远程桌面在 RDP 时会卡死，因此自研此工具供日常使用。
 
